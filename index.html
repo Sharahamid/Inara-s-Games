@@ -37,7 +37,7 @@ button{font:inherit;color:inherit;border:0;background:none;cursor:pointer;paddin
 .home .title span{color:var(--coral)}
 .home .sub{color:var(--soft);font-size:14px;margin:0 0 6px}
 .hero-art{position:relative;width:min(78vw,300px);aspect-ratio:1/1;flex:0 1 auto;max-height:42vh}
-.hero-art .sun{position:absolute;inset:6%;border-radius:50%;background:radial-gradient(circle at 50% 45%,#FFE7A3 0,#FFD36B 55%,#FFC24D 100%);box-shadow:0 0 0 14px rgba(255,201,77,.18),0 0 0 30px rgba(255,201,77,.09)}
+.hero-art .sun{position:absolute;top:6%;left:50%;height:88%;aspect-ratio:1/1;transform:translateX(-50%);border-radius:50%;background:radial-gradient(circle at 50% 45%,#FFE7A3 0,#FFD36B 55%,#FFC24D 100%);box-shadow:0 0 0 14px rgba(255,201,77,.18),0 0 0 30px rgba(255,201,77,.09)}
 .hero-art .char-wrap{position:absolute;left:50%;bottom:0;height:100%;transform:translateX(-50%)}
 .hero-art .char-wrap svg{height:100%;width:auto;display:block}
 .menu{display:grid;gap:10px;width:100%;max-width:380px;margin-bottom:6px}
@@ -444,19 +444,19 @@ const TREE = (x,y,s,c)=>`<g transform="translate(${x} ${y}) scale(${s})"><rect x
 const BG = {
   bedroom:`${SKY('#FDE6EC','#FBEFF2')}
     <rect y="330" width="800" height="120" fill="#EBCDA9"/><g stroke="#DDB98F" stroke-width="2"><line x1="0" y1="370" x2="800" y2="370"/><line x1="0" y1="410" x2="800" y2="410"/></g>
-    <rect x="540" y="70" width="190" height="160" rx="16" fill="#fff"/><rect x="552" y="82" width="166" height="136" rx="10" fill="#BFE3FF"/>
+    <g transform="translate(-70 0)"><rect x="540" y="70" width="190" height="160" rx="16" fill="#fff"/><rect x="552" y="82" width="166" height="136" rx="10" fill="#BFE3FF"/>
     <circle cx="672" cy="130" r="26" fill="#FFD36B"/>${CLOUD(600,180,.8)}<line x1="635" y1="82" x2="635" y2="218" stroke="#fff" stroke-width="8"/>
-    <rect x="40" y="200" width="230" height="40" rx="18" fill="#B8A4F5"/><rect x="30" y="236" width="250" height="80" rx="18" fill="#fff"/><rect x="30" y="270" width="250" height="56" rx="14" fill="#FF9FC0"/>
+    </g><g transform="translate(110 0)"><rect x="40" y="200" width="230" height="40" rx="18" fill="#B8A4F5"/><rect x="30" y="236" width="250" height="80" rx="18" fill="#fff"/><rect x="30" y="270" width="250" height="56" rx="14" fill="#FF9FC0"/></g>
     <ellipse cx="400" cy="420" rx="210" ry="22" fill="#F7B9CF" opacity=".55"/>
     <path d="M300 40 Q400 80 500 40" stroke="#E9B6C6" stroke-width="2" fill="none"/>
     <g fill="#FFC94D"><circle cx="330" cy="55" r="7"/><circle cx="370" cy="66" r="7"/><circle cx="410" cy="70" r="7"/><circle cx="450" cy="64" r="7"/><circle cx="485" cy="50" r="7"/></g>`,
   night:`${SKY('#2E3266','#454A86')}
     <rect y="330" width="800" height="120" fill="#5A4F80"/>
-    <rect x="540" y="70" width="190" height="160" rx="16" fill="#6B6FA8"/><rect x="552" y="82" width="166" height="136" rx="10" fill="#1E2250"/>
+    <g transform="translate(-70 0)"><rect x="540" y="70" width="190" height="160" rx="16" fill="#6B6FA8"/><rect x="552" y="82" width="166" height="136" rx="10" fill="#1E2250"/>
     <circle cx="676" cy="128" r="24" fill="#FFF2B8"/><circle cx="688" cy="120" r="22" fill="#1E2250"/>
     <g fill="#FFF2B8"><circle cx="590" cy="110" r="2.5"/><circle cx="610" cy="170" r="2"/><circle cx="700" cy="190" r="2.5"/><circle cx="650" cy="100" r="2"/></g>
-    <rect x="40" y="200" width="230" height="40" rx="18" fill="#7D6CC4"/><rect x="30" y="236" width="250" height="80" rx="18" fill="#C9C3E8"/><rect x="30" y="270" width="250" height="56" rx="14" fill="#9C7BD0"/>
-    <circle cx="330" cy="220" r="60" fill="#FFE08A" opacity=".18"/><rect x="318" y="230" width="24" height="90" fill="#8C80B8"/><path d="M300 230 L360 230 L348 196 L312 196 Z" fill="#FFE08A"/>
+    </g><g transform="translate(110 0)"><rect x="40" y="200" width="230" height="40" rx="18" fill="#7D6CC4"/><rect x="30" y="236" width="250" height="80" rx="18" fill="#C9C3E8"/><rect x="30" y="270" width="250" height="56" rx="14" fill="#9C7BD0"/></g>
+    <g transform="translate(-270 0)"><circle cx="330" cy="220" r="60" fill="#FFE08A" opacity=".18"/><rect x="318" y="230" width="24" height="90" fill="#8C80B8"/><path d="M300 230 L360 230 L348 196 L312 196 Z" fill="#FFE08A"/></g>
     <g fill="#FFF2B8" opacity=".8"><circle cx="120" cy="60" r="2"/><circle cx="220" cy="110" r="2"/><circle cx="420" cy="50" r="2.5"/><circle cx="480" cy="140" r="2"/></g>`,
   kitchen:`${SKY('#E4F5EF','#EEF8F4')}
     <rect y="330" width="800" height="120" fill="#E9D7BE"/>
@@ -649,16 +649,16 @@ const STORIES = [
 
  {id:'dinner', title:'Family Dinner', emo:'🍛', col:'#FFF0E0', bg:'dining', cast:['nana','nani','abbu','inara','ammu','bhaba'], start:'s1', steps:{
    s1:{who:'ammu', say:'Dinner is ready! Everybody, wash your hands.', next:'s2'},
-   s2:{who:'inara', ask:'abbu', say:'Abbu, can I sit next to you?', a:[
+   s2:{cast:['nana','abbu','inara'], who:'inara', ask:'abbu', say:'Abbu, can I sit next to you?', a:[
      {icon:'🪑', say:'Of course, my princess. Here is your chair.', next:'s3a'},
      {icon:'👴', say:'Sit next to Nana today. He saved you a seat!', next:'s3b'}]},
-   s3a:{who:'inara', say:'Yay! Next to Abbu!', next:'s4'},
-   s3b:{who:'nana', say:'Come, come! The best seat is for you.', next:'s4'},
-   s4:{who:'inara', ask:'ammu', say:'Ammu, can I skip the vegetables?', a:[
+   s3a:{cast:['abbu','inara'], who:'inara', say:'Yay! Next to Abbu!', next:'s4'},
+   s3b:{cast:['nana','inara'], who:'nana', say:'Come, come! The best seat is for you.', next:'s4'},
+   s4:{cast:['ammu','inara','bhaba'], who:'inara', ask:'ammu', say:'Ammu, can I skip the vegetables?', a:[
      {icon:'🥦', say:'Just three bites. They make you strong!', prop:'🥦', next:'s5a'},
      {icon:'🥕', say:"Try a carrot. It's crunchy, like a bunny!", prop:'🥕', next:'s5b'}]},
-   s5a:{who:'inara', say:"One, two, three! I'm SO strong!", end:true},
-   s5b:{who:'inara', say:"Crunch, crunch! I'm a bunny!", end:true}}},
+   s5a:{cast:['ammu','inara','bhaba'], who:'inara', say:"One, two, three! I'm SO strong!", end:true},
+   s5b:{cast:['ammu','inara','bhaba'], who:'inara', say:"Crunch, crunch! I'm a bunny!", end:true}}},
 
  {id:'night', title:'Good Night', emo:'🌙', col:'#E9E8FF', bg:'night', cast:['ammu','inara','abbu'], start:'s1', steps:{
    s1:{who:'abbu', say:'Teeth brushed? Pyjamas on? Bedtime!', next:'s2'},
@@ -848,7 +848,7 @@ function render(st, isAnswer){
   }
   // speak
   Voice.say(st.say, st.who);
-  if(asking){ const to=st.ask; Voice.say('Pink: '+st.a[0].say, to, true); Voice.say('Or blue: '+st.a[1].say, to, true); }
+  if(asking){ const to=st.ask; Voice.say('Pink. '+st.a[0].say, to, true); Voice.say('Or blue. '+st.a[1].say, to, true); }
   clearTimeout(talkTimer);
   talkTimer=setTimeout(()=>{ document.querySelectorAll('#stageRow .char.talking').forEach(s=>s.classList.remove('talking')); if(!asking) $('nextBtn').classList.add('pulse'); },
     Math.max(1400, st.say.length*68));
@@ -865,7 +865,7 @@ $('nextBtn').onclick=()=>{
 $('hearBtn').onclick=()=>{
   if(!showing) return; const st=showing;
   Voice.say(st.say, st.who);
-  if(st.ask && st.a && $('askBox').style.display!=='none'){ Voice.say('Pink: '+st.a[0].say, st.ask, true); Voice.say('Or blue: '+st.a[1].say, st.ask, true); }
+  if(st.ask && st.a && $('askBox').style.display!=='none'){ Voice.say('Pink. '+st.a[0].say, st.ask, true); Voice.say('Or blue. '+st.a[1].say, st.ask, true); }
   const sp=document.querySelector(`#stageRow .item[data-id="${st.who}"] svg.char`);
   if(sp){ sp.classList.add('talking'); clearTimeout(talkTimer); talkTimer=setTimeout(()=>sp.classList.remove('talking'), Math.max(1400, st.say.length*68)); }
 };
@@ -882,9 +882,9 @@ function layoutStage(){
     if(k==='screen') return {h:maxH*0.82, w:maxH*0.82*0.78};
     const p=PEOPLE[el.dataset.id]; const h=maxH*p.h; return {h, w:h*0.5};
   });
-  const gap=Math.max(4, W*0.025);
+  const gap=Math.max(4, W*(items.length>=5?0.012:0.025));
   const total=dims.reduce((a,d)=>a+d.w,0)+gap*(items.length-1);
-  const s=Math.min(1,(W*0.94)/total);
+  const s=Math.min(1,(W*(items.length>=5?0.98:0.94))/total);
   items.forEach((el,i)=>{
     const d=dims[i]; el.style.height=(d.h*s)+'px'; el.style.width=(d.w*s)+'px';
     el.style.marginLeft = i? (gap*s)+'px':'0';
