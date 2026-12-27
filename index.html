@@ -18,7 +18,7 @@ html,body{margin:0;height:100%;min-height:100%;background:var(--bg);color:var(--
   font-family:"Nunito","Quicksand",system-ui,-apple-system,"Segoe UI",Roboto,sans-serif;font-size:15px;
   -webkit-user-select:none;user-select:none;overflow:hidden}
 button{font:inherit;color:inherit;border:0;background:none;cursor:pointer;padding:0}
-.app{position:relative;height:100vh;height:100dvh;min-height:560px;display:flex;flex-direction:column;max-width:560px;margin:0 auto}
+.app{position:relative;height:100vh;height:100dvh;min-height:420px;display:flex;flex-direction:column;max-width:560px;margin:0 auto}
 .screen{position:absolute;inset:0;display:none;flex-direction:column;padding:max(12px,env(safe-area-inset-top)) 14px max(12px,env(safe-area-inset-bottom))}
 .screen.on{display:flex;animation:fade .35s ease}
 @keyframes fade{from{transform:translateY(8px)}to{transform:none}}
@@ -31,7 +31,8 @@ button{font:inherit;color:inherit;border:0;background:none;cursor:pointer;paddin
 .icon-btn:active{transform:scale(.94)}
 
 /* home */
-.home{justify-content:space-between;align-items:center;text-align:center}
+.home{align-items:center;text-align:center}
+.home-main{flex:1;min-height:0;width:100%;display:flex;flex-direction:column;align-items:center;justify-content:space-between}
 .home .hero{flex:1;display:flex;flex-direction:column;align-items:center;justify-content:center;width:100%;min-height:0}
 .home .title{font-size:30px;font-weight:900;margin:6px 0 2px;letter-spacing:.3px}
 .home .title span{color:var(--coral)}
@@ -157,8 +158,8 @@ button{font:inherit;color:inherit;border:0;background:none;cursor:pointer;paddin
   .play-body{flex-direction:row}
   .stage{flex:1 1 58%;min-height:0}
   .talk{flex:0 0 42%;overflow-y:auto;justify-content:center}
-  .home{flex-direction:row;gap:20px}
-  .home .hero{flex:1}
+  .home-main{flex-direction:row;justify-content:center;gap:28px}
+  .home .hero{flex:1;max-width:420px}
   .hero-art{max-height:52vh}
   .menu{align-self:center}
   .list{grid-template-columns:repeat(4,1fr)}
@@ -193,6 +194,7 @@ button{font:inherit;color:inherit;border:0;background:none;cursor:pointer;paddin
     <div class="bar" style="width:100%"><span style="flex:1"></span>
       <button class="icon-btn" id="soundBtn" aria-label="Sound on or off"></button>
     </div>
+    <div class="home-main">
     <div class="hero">
       <button class="hero-art" id="heroInara" aria-label="Inara says hello"><div class="sun"></div><div class="char-wrap" id="heroChar"></div></button>
       <h1 class="title">Inara's <span>Day</span></h1>
@@ -202,6 +204,7 @@ button{font:inherit;color:inherit;border:0;background:none;cursor:pointer;paddin
       <button class="big-btn primary" data-go="stories"><span class="ic">▶️</span><span>Play<small>12 stories from Inara's day</small></span></button>
       <button class="big-btn" data-go="family"><span class="ic" style="background:#FFE8F1">👨‍👩‍👧‍👦</span><span>My Family<small>Tap to say hello</small></span></button>
       <button class="big-btn" data-go="stickers"><span class="ic" style="background:#FFF3C9">⭐</span><span>My Stickers<small id="stkCount">0 of 12</small></span></button>
+    </div>
     </div>
   </section>
 
