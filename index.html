@@ -14,14 +14,14 @@
   --r:20px;
 }
 *{box-sizing:border-box;-webkit-tap-highlight-color:transparent}
-html,body{margin:0;height:100%;background:var(--bg);color:var(--ink);
+html,body{margin:0;height:100%;min-height:100%;background:var(--bg);color:var(--ink);
   font-family:"Nunito","Quicksand",system-ui,-apple-system,"Segoe UI",Roboto,sans-serif;font-size:15px;
   -webkit-user-select:none;user-select:none;overflow:hidden}
 button{font:inherit;color:inherit;border:0;background:none;cursor:pointer;padding:0}
-.app{position:fixed;inset:0;display:flex;flex-direction:column;max-width:560px;margin:0 auto}
+.app{position:relative;height:100vh;height:100dvh;min-height:560px;display:flex;flex-direction:column;max-width:560px;margin:0 auto}
 .screen{position:absolute;inset:0;display:none;flex-direction:column;padding:max(12px,env(safe-area-inset-top)) 14px max(12px,env(safe-area-inset-bottom))}
 .screen.on{display:flex;animation:fade .35s ease}
-@keyframes fade{from{opacity:0;transform:translateY(8px)}to{opacity:1;transform:none}}
+@keyframes fade{from{transform:translateY(8px)}to{transform:none}}
 
 /* top bar */
 .bar{display:flex;align-items:center;gap:10px;min-height:44px;flex:0 0 auto}
@@ -915,8 +915,16 @@ $('rwNext').onclick=()=>{ closeReward(); const n=story.index+1; if(n<STORIES.len
 $('rwAgain').onclick=()=>{ closeReward(); startStory(story.index); };
 $('rwList').onclick=()=>{ closeReward(); show('stories'); };
 
-/* start */
-paintSound(); renderHome(); renderFamily();
+/* start: inside the claude.ai preview the page waits for its host to be ready; everywhere else it starts at once */
+let started=false;
+function start(){ if(started) return; started=true; paintSound(); renderHome(); renderFamily(); }
+try{
+  const hot=window.claude&&window.claude.hot;
+  if(hot&&hot.snapshot) hot.snapshot(()=>({screen:current}));
+  if(hot&&hot.ready) hot.ready(()=>start());
+}catch(e){}
+start();
+setTimeout(start,1200);
 </script>
 </body>
 </html>
