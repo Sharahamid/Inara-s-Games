@@ -32,6 +32,7 @@ jobs:
           mkdir -p android/app/src/main/assets
           cp index.html android/app/src/main/assets/index.html
 
+      # The permanent key is the repository secret APP_KEYSTORE, so new versions install over old ones.
       - name: Use the permanent app key
         env:
           APP_KEYSTORE: ${{ secrets.APP_KEYSTORE }}
